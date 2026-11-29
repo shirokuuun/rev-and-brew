@@ -1,19 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Coffee, ChevronLeft, ChevronRight } from "lucide-react";
-import { coffeeMenu } from "../../data/coffee";
+import { coffeeMenu, featuredCoffeeIds } from "../../data/coffee";
 import { business } from "../../data/business";
 
-const featuredCoffee = coffeeMenu.filter((c) =>
-  [
-    "americano",
-    "hojicha",
-    "caramel-macchiato",
-    "matcha-oat",
-    "iced-choco-mocha",
-    "pink-latte",
-    "passionfruit",
-  ].includes(c.id),
+const featuredCoffee = featuredCoffeeIds.map((id) =>
+  coffeeMenu.find((item) => item.id === id),
 );
 
 const SLIDE_FRACTION = 0.5;
@@ -64,16 +56,16 @@ export default function MenuPreview() {
     trackWidth && trackWidth < 768 ? ACTIVE_SCALE_MOBILE : ACTIVE_SCALE;
 
   return (
-    <section className="bg-primary py-14 md:py-20 overflow-x-hidden">
-      <div className="max-w-6xl mx-auto px-6 md:px-10">
+    <section id="home-menu" className="section-space scroll-mt-20 bg-primary overflow-x-hidden">
+      <div className="page-container">
         {/* Heading */}
         <div className="text-center mb-10">
-          <span className="label text-stone-800!">Draft menu preview</span>
-          <h2 className="font-main font-bold text-4xl md:text-5xl text-stone-700 mt-3">
+          <span className="label text-stone-800!">On the menu</span>
+          <h2 className="display-heading mx-auto max-w-[14ch] text-ink mt-5">
             Find your next go-to cup
           </h2>
-          <p className="mx-auto mt-4 max-w-md text-xs leading-relaxed text-stone-700">
-            Items and prices shown are draft listings. Check{" "}
+          <p className="body-copy mx-auto mt-6 max-w-lg text-stone-700">
+            Explore coffee classics, signature drinks, matcha, and ube. Follow{" "}
             <a
               href={business.social.facebook}
               target="_blank"
@@ -82,7 +74,7 @@ export default function MenuPreview() {
             >
               our Facebook page
             </a>{" "}
-            for the current menu.
+            for the latest from the pop-up.
           </p>
         </div>
 
@@ -108,6 +100,9 @@ export default function MenuPreview() {
               <button
                 key={item.id}
                 onClick={() => goTo(i)}
+                aria-label={item.name}
+                aria-pressed={i === index}
+                tabIndex={visible ? 0 : -1}
                 style={{
                   left: `${left}px`,
                   width: `${slideWidth}px`,
@@ -171,23 +166,21 @@ export default function MenuPreview() {
 
         {/* Focused item details */}
         <div key={active?.id} className="text-center mt-6 animate-fade-in-up">
-          <h3 className="font-main font-semibold text-2xl text-stone-800 mb-1">
+          <h3 className="section-subheading text-stone-800 mb-2">
             {active?.name}
           </h3>
-          <p className="text-ash text-xs leading-relaxed mb-2 max-w-[260px] mx-auto">
-            {active?.description ||
-              "Hot or iced, made to order with our house blend."}
+          <p className="body-copy text-stone-700 mb-3 max-w-md mx-auto">
+            {active?.description}
           </p>
-          <span className="label text-stone-800 text-[9px]">
-            ₱{active?.size12}
-            {active?.size16 ? ` — ₱${active.size16}` : ""}
+          <span className="body-copy font-semibold text-stone-800">
+            ₱{active?.price}
           </span>
         </div>
 
         <div className="text-center mt-8">
           <Link
             to="/menu"
-            className="label text-[10px] text-ink border-b border-ink pb-1 hover:text-stone-800 transition-colors"
+            className="story-button"
           >
             View full menu
           </Link>

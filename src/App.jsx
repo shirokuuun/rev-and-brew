@@ -10,6 +10,7 @@ import Menu from "./pages/Menu";
 import About from "./pages/About";
 import Location from "./pages/Location";
 import Contact from "./pages/Contact";
+import PageTransition from "./components/common/PageTransition";
 
 function AppShell() {
   const [entered, setEntered] = useState(
@@ -46,7 +47,9 @@ function AppShell() {
 export default function App() {
   return (
     <BrowserRouter>
-      <AppShell />
+      <PageTransition>
+        <AppShell />
+      </PageTransition>
     </BrowserRouter>
   );
 }

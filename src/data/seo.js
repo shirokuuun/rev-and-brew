@@ -11,7 +11,7 @@ export const seoPages = {
   "/menu": {
     title: "Menu | Rev & Brew",
     description:
-      "Find your next cup at Rev & Brew. Check our social pages for the latest pop-up menu, drink prices, and availability in Padre Garcia, Batangas.",
+      "Explore Rev & Brew's menu: coffee classics, signature drinks, salted specials, matcha, ube, and non-coffee drinks. Drinks from ₱79 in Padre Garcia, Batangas.",
   },
   "/about": {
     title: "About | Rev & Brew",

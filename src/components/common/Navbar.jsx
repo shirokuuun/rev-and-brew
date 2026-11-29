@@ -13,21 +13,6 @@ const links = [
   { to: "/contact", label: "Contact" },
 ];
 
-const waitForTopThen = (callback) => {
-  const startedAt = window.performance.now();
-
-  const checkScroll = () => {
-    if (window.scrollY <= 2 || window.performance.now() - startedAt > 1000) {
-      callback();
-      return;
-    }
-
-    window.requestAnimationFrame(checkScroll);
-  };
-
-  window.requestAnimationFrame(checkScroll);
-};
-
 const subscribeToScroll = (callback) => {
   window.addEventListener("scroll", callback, { passive: true });
   return () => window.removeEventListener("scroll", callback);
@@ -45,9 +30,8 @@ export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Contact starts on a light split layout, so keep the dark header visible
-  // there instead of allowing the Contact link to disappear.
-  const hasOverlayHero = ["/", "/about"].includes(location.pathname);
+  // Only the homepage opens over a photo; other pages need a solid header.
+  const hasOverlayHero = location.pathname === "/";
   const solidHeader = scrolled || !hasOverlayHero;
 
   useEffect(() => {
@@ -78,15 +62,7 @@ export default function Navbar() {
       return;
     }
 
-    if (window.scrollY <= 2) {
-      navigate(to);
-      return;
-    }
-
-    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-    waitForTopThen(() => {
-      navigate(to);
-    });
+    navigate(to);
   };
 
   const desktopLeftLinks = links.filter((link) =>
