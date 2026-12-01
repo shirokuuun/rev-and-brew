@@ -1,22 +1,16 @@
 import { Coffee, Plus } from "lucide-react";
-import { coffeeMenu, coffeeAddon } from "../data/coffee";
+import { business } from "../data/business";
+import { coffeeMenu, coffeeCategories, coffeeAddons } from "../data/coffee";
 import {
-  addons,
   pasta,
   riceBowls,
   sandwiches,
   snacks,
   wraps,
 } from "../data/food";
-import Americano from "../assets/coffee/americano.png";
-import MatchaOat from "../assets/coffee/matcha_oat.png";
-import ChickenPesto from "../assets/snacks/chicken_pesto.png";
 
-const featuredImages = [
-  { src: Americano, alt: "Iced americano" },
-  { src: MatchaOat, alt: "Matcha oat latte" },
-  { src: ChickenPesto, alt: "Chicken pesto pasta" },
-];
+const featuredDrinks = ["spanish-latte", "vietnamese-egg-coffee", "strawberry-matcha"]
+  .map((id) => coffeeMenu.find((item) => item.id === id));
 
 const foodGroups = [
   { title: "Rice bowls", items: riceBowls },
@@ -24,11 +18,6 @@ const foodGroups = [
   { title: "Sandwiches and wraps", items: [...sandwiches, ...wraps] },
   { title: "Snacks", items: snacks },
 ];
-
-function coffeePrice(item) {
-  if (!item.size16) return `₱${item.size12}`;
-  return `₱${item.size12} / ₱${item.size16}`;
-}
 
 function foodPrice(item) {
   if (item.price) return `₱${item.price}`;
@@ -64,29 +53,50 @@ export default function Menu() {
       <section className="pt-28 md:pt-32">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-14 md:grid-cols-[0.9fr_1.1fr] md:px-10">
           <div className="flex flex-col justify-end">
-            <span className="label text-stone-700">Menu</span>
+            <span className="label text-stone-700">Rev &amp; Brew · Menu</span>
             <h1 className="mt-4 max-w-xl font-main text-5xl font-bold leading-none text-ink md:text-7xl">
-              Coffee, plates, and something to stay for.
+              Your next coffee run starts here.
             </h1>
             <p className="mt-6 max-w-md text-base leading-relaxed text-ash">
-              Espresso classics, bright non-coffee drinks, rice bowls, pasta,
-              and snacks made for slow afternoons.
+              A quick cup, a catch-up with friends, or another round before
+              heading home. Make a stop at Rev &amp; Brew.
+            </p>
+            <p className="mt-5 max-w-md border-l-2 border-ink/30 pl-4 text-sm leading-relaxed text-stone-700">
+              Coffee classics, signature drinks, matcha, and more. For today's
+              availability,{" "}
+              <a
+                href={business.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4"
+              >
+                message us on Facebook
+              </a>
+              .
             </p>
           </div>
 
           <div className="grid min-h-[320px] grid-cols-3 gap-3">
-            {featuredImages.map((image, index) => (
+            {featuredDrinks.map((item, index) => (
               <div
-                key={image.alt}
+                key={item.id}
                 className={`relative overflow-hidden bg-primary ${
                   index === 1 ? "mt-8" : index === 2 ? "mt-16" : ""
                 }`}
               >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  className="absolute inset-0 h-full w-full object-contain p-5"
-                />
+                {item.image ? (
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="absolute inset-0 h-full w-full object-contain p-5"
+                  />
+                ) : (
+                  <div className="flex h-full flex-col items-center justify-center gap-4 p-3 text-center">
+                    <Coffee size={32} strokeWidth={1.2} className="text-ash" aria-hidden="true" />
+                    <span className="font-main text-sm text-ink md:text-lg">{item.name}</span>
+                    <span className="text-xs text-stone-700">₱{item.price}</span>
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -94,19 +104,20 @@ export default function Menu() {
       </section>
 
       <section className="bg-primary py-14 md:py-20">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[220px_1fr] md:px-10">
-          <div>
-            <span className="label text-stone-700">Coffee bar</span>
-            <p className="mt-4 text-sm leading-relaxed text-ash">
-              Sizes are listed as 12 oz / 16 oz where available. Add Oatside
-              milk for ₱{coffeeAddon.price}.
-            </p>
-          </div>
-          <ul className="grid gap-x-10 md:grid-cols-2">
-            {coffeeMenu.map((item) => (
-              <MenuRow key={item.id} item={item} price={coffeePrice(item)} />
-            ))}
-          </ul>
+        <div className="mx-auto max-w-6xl space-y-12 px-6 md:px-10">
+          {coffeeCategories.map((category) => (
+            <section key={category.id} className="grid gap-6 md:grid-cols-[220px_1fr] md:gap-10">
+              <div>
+                <h2 className="font-main text-2xl text-stone-700">{category.title}</h2>
+                {category.isNew && <span className="label mt-2 inline-block text-stone-700">New</span>}
+              </div>
+              <ul className="grid gap-x-10 md:grid-cols-2">
+                {category.items.map((item) => (
+                  <MenuRow key={item.id} item={item} price={`₱${item.price}`} />
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
       </section>
 
@@ -114,13 +125,14 @@ export default function Menu() {
         <div className="mx-auto max-w-6xl px-6 md:px-10">
           <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <span className="label text-stone-700">Kitchen</span>
+              <span className="label text-stone-700">Draft food menu</span>
               <h2 className="mt-3 font-main text-4xl font-bold text-ink md:text-5xl">
-                Comfort food, made compact.
+                Something for the coffee run.
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-ash">
-              Choose a plate, share the snacks, stay for another round.
+              Food items and prices are draft listings pending confirmation.
+              Message us for current food availability.
             </p>
           </div>
 
@@ -142,9 +154,9 @@ export default function Menu() {
       <section className="bg-ink py-12 text-paper">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 md:flex-row md:items-center md:justify-between md:px-10">
           <div>
-            <span className="label text-ash-light">Add-ons</span>
+            <span className="label text-ash-light">Drink add-ons</span>
             <div className="mt-4 flex flex-wrap gap-3">
-              {addons.map((item) => (
+              {coffeeAddons.map((item) => (
                 <span
                   key={item.name}
                   className="inline-flex items-center gap-2 border border-white/15 px-4 py-2 text-sm text-white/85"
